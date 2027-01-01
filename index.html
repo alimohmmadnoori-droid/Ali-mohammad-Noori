@@ -1,1 +1,103 @@
 
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noori Personal Gallery</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px 12px;
+  background: #080808;
+  font-family: Arial, sans-serif;
+}
+h1 {
+  color: #d4af37;
+  text-align: center;
+  margin-bottom: 25px;
+}
+.gallery {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.frame {
+  background: #151515;
+  border: 2px solid #c5a044;
+  border-radius: 13px;
+  padding: 7px;
+}
+.frame img {
+  width: 100%;
+  height: 220px;
+  display: block;
+  object-fit: cover;
+  border-radius: 7px;
+  cursor: zoom-in;
+}
+.viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.95);
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 15px;
+}
+.viewer img {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+.viewer.show { display: flex; }
+@media(max-width:600px) {
+  .gallery { gap: 9px; }
+  .frame img { height: 125px; }
+}
+</style>
+</head>
+<body>
+<h1>NOORI GALLERY</h1>
+<div class="gallery" id="gallery"></div>
+<div class="viewer" id="viewer">
+  <img id="bigPhoto" alt="Gallery photo">
+</div>
+<script>
+const photos = [
+ "1.jap.jpg",
+ "2.jap.jpg",
+ "3.jap.jpg",
+ "4.jap.jpg",
+ "5.jap.jpg",
+ "6.jap.jpg",
+ "7.jap.jpg",
+ "8.jap.png",
+ "IMG_20270101_105624_372.jpg"
+];
+const gallery = document.getElementById("gallery");
+const viewer = document.getElementById("viewer");
+const bigPhoto = document.getElementById("bigPhoto");
+
+photos.forEach(name => {
+  const frame = document.createElement("div");
+  frame.className = "frame";
+  const img = document.createElement("img");
+  img.src = name;
+  img.alt = "Gallery photo";
+  img.onclick = () => {
+    bigPhoto.src = img.src;
+    viewer.classList.add("show");
+  };
+  frame.appendChild(img);
+  gallery.appendChild(frame);
+});
+viewer.onclick = () => viewer.classList.remove("show");
+</script>
+</body>
+</html>
+
